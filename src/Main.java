@@ -40,7 +40,6 @@ public class Main {
         ventana.setLayout(null);
         ventana.getContentPane().setBackground(new Color(144, 238, 144));
     }
-
     private static void configurarComponentes() {
         campoTexto = new JTextField();
         campoTexto.setBounds(50, 50, 250, 30);
