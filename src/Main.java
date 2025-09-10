@@ -1,32 +1,54 @@
 import javax.swing.*;
-import java . awt . event .*;
+import java.awt.event.ActionListener;
 
 public class Main {
+    private static JFrame ventana;
+    private static JTextField campoTexto;
+    private static JButton botonSaludar;
+    private static JLabel etiquetaSaludo;
+
     public static void main(String[] args) {
-        JFrame ventana = new JFrame("App ␣de␣ Saludo ␣ ICC490 ");
+        SwingUtilities.invokeLater(() -> {
+            crearVentana();
+            crearComponentes();
+            configurarEventos();
+            mostrarVentana();
+        });
+    }
+
+    private static void crearVentana() {
+        ventana = new JFrame("App de Saludo ICC490");
         ventana.setSize(400, 200);
         ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         ventana.setLayout(null);
-        JTextField campoTexto = new JTextField();
+    }
+
+    private static void crearComponentes() {
+        campoTexto = new JTextField();
         campoTexto.setBounds(50, 30, 200, 25);
-        JButton botonSaludar = new JButton(" Saludar ");
+        botonSaludar = new JButton("Saludar");
         botonSaludar.setBounds(270, 30, 100, 25);
-        JLabel etiquetaSaludo = new JLabel("");
+        etiquetaSaludo = new JLabel("");
         etiquetaSaludo.setBounds(50, 80, 300, 25);
+    }
+
+    private static void configurarEventos() {
         botonSaludar.addActionListener(e -> {
             String nombre = campoTexto.getText();
-            etiquetaSaludo.setText(" Hola :␣" + nombre);
             if (nombre.trim().isEmpty()) {
-                JOptionPane.showMessageDialog(null, " Por ␣ favor ␣ ingresa ␣tu␣ nombre .");
+                JOptionPane.showMessageDialog(ventana, "Por favor tu nombre.");
+                etiquetaSaludo.setText(""); // Opcional: limpia el texto si el campo está vacío.
             } else {
-                etiquetaSaludo.setText(" Hola :" + nombre);
+                etiquetaSaludo.setText("Hola: " + nombre);
             }
         });
+    }
+
+    private static void mostrarVentana() {
         ventana.add(campoTexto);
         ventana.add(botonSaludar);
         ventana.add(etiquetaSaludo);
         ventana.setLocationRelativeTo(null);
         ventana.setVisible(true);
-
     }
 }
