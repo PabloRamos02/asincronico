@@ -89,6 +89,7 @@ public class Main {
         }
     }
 
+
     private static void mostrarVentana() {
         ventana.add(campoTexto);
         ventana.add(botonSaludar);
